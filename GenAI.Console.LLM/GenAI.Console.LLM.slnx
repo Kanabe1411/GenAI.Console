@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GenAILLM/GenAILLM.csproj" />
+  <Project Path="GenAILLMTests/GenAILLMTests.csproj" />
+</Solution>
