@@ -1,29 +1,31 @@
-name: CI - Run GenAI Unit Tests
+name: .NET
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ "master" ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ "master" ]
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x # Hoặc phiên bản .NET bạn đang dùng
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v3
-        with:
-          dotnet-version: '8.0.x'
-
-      - name: Restore dependencies
-        run: dotnet restore
-
-      - name: Build solution
-        run: dotnet build --no-restore
-
-      - name: Run tests
-        run: dotnet test GenAILLMTests/GenAILLMTests.csproj --no-build
+    - name: Restore dependencies
+      working-directory: ./GenAI.Console.LLM
+      run: dotnet restore
+      
+    - name: Build
+      working-directory: ./GenAI.Console.LLM
+      run: dotnet build --no-restore
+      
+    - name: Test
+      working-directory: ./GenAI.Console.LLM
+      run: dotnet test --no-build --verbosity normal
